@@ -218,5 +218,20 @@ The combined frontend and backend have been verified locally.
 The Docker configuration has been prepared. Its container
 build must still be verified by the hosting platform.
 
-The public deployment URL and live verification results
-will be recorded after successful deployment.
+## Live Demo
+
+- Application: https://dellivery-ndr-rescue-l3d7.onrender.com/
+- API Documentation: https://dellivery-ndr-rescue-l3d7.onrender.com/docs
+- Health Check: https://dellivery-ndr-rescue-l3d7.onrender.com/api/health
+
+### Deployment Status
+
+- Frontend and backend deployed successfully on Render.
+- Live TMS integration and pagination verified.
+- Both mandatory evaluation API endpoints tested successfully.
+- Sandbox delivery rescheduling and write-back verified.
+- Twilio voice follow-up successfully tested locally.
+- Hosted voice configuration verification pending.
+
+The free Render instance uses ephemeral SQLite storage
+and may experience cold-start delays.
