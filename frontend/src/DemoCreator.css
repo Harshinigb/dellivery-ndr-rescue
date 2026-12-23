@@ -1,0 +1,157 @@
+.demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  max-width: 1120px;
+}
+
+.demo-panel {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #dce5e0;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.demo-panel h2 {
+  font-size: 20px;
+  letter-spacing: -.3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.demo-icon {
+  background: #e4f2e9;
+  color: #196c52;
+  border-radius: 12px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 15px;
+}
+
+.demo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.demo-form label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.demo-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #dce5e0;
+  border-radius: 9px;
+  color: #172c27;
+  background: #f8fbf9;
+}
+
+.demo-form .primary-button {
+  margin-top: 10px;
+}
+
+.demo-form .secondary-button {
+  justify-content: center;
+}
+
+.demo-muted {
+  font-size: 13px;
+  color: #667973;
+  line-height: 1.6;
+}
+
+.demo-request-id {
+  font-size: 11px;
+  color: #667973;
+  overflow-wrap: anywhere;
+}
+
+.demo-side {
+  display: grid;
+  gap: 16px;
+}
+
+.demo-steps {
+  padding-left: 22px;
+  margin: 17px 0 0;
+  color: #50655b;
+  font-size: 14px;
+}
+
+.demo-steps li {
+  padding: 7px 0 7px 5px;
+}
+
+.demo-safety {
+  background: #edf5ef;
+}
+
+.demo-safety h2 {
+  font-size: 15px;
+  color: #196c52;
+}
+
+.demo-safety ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: #50655b;
+  line-height: 1.8;
+}
+
+.demo-success {
+  border-color: #b8d8c7;
+}
+
+.demo-success .demo-muted {
+  margin-top: 6px;
+}
+
+.demo-success dl {
+  margin: 18px 0;
+}
+
+.demo-success dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e8eeea;
+  font-size: 13px;
+}
+
+.demo-success dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.demo-success dt {
+  color: #667973;
+}
+
+.demo-queue-link {
+  margin-top: 10px;
+  justify-content: center;
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+
+  .demo-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-panel {
+    padding: 18px;
+  }
+}

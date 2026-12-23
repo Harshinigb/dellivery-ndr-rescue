@@ -1,0 +1,61 @@
+# Private configuration
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Private operational data
+data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.sqlite3.*
+
+# Supplied pilot data
+*.jsonl
+ndr_events.jsonl
+sample_conversations.jsonl
+client_brief.md
+kickoff_transcript.md
+
+# Local installation files and backups
+/install_*.py
+*.zip
+*.bak
+*backup*/
+.step*-backup/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Publish only aggregate evaluation reports
+/evaluation/results/*
+!/evaluation/results/summary.json
+!/evaluation/results/cost_analysis.json
+# Private baseline case results
+/evaluation/baseline/cases.csv

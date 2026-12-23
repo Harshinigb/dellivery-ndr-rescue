@@ -1,0 +1,30 @@
+{
+  "currency": "INR",
+  "measurement_type": "estimated_pilot_cost",
+  "total_conversations": 300,
+  "correct_rescue_actions": 183,
+  "human_handoffs": 21,
+  "assumptions": {
+    "monthly_hosting_inr": 500.0,
+    "daily_volume": 200,
+    "days_per_month": 30,
+    "human_hourly_inr": 150.0,
+    "human_minutes_per_handoff": 3.0,
+    "channel_cost_per_conversation_inr": 0.0,
+    "model_cost_per_conversation_inr": 0.0
+  },
+  "cost_breakdown_inr": {
+    "hosting": 25.0,
+    "customer_channel": 0.0,
+    "model": 0.0,
+    "human_assistance": 157.5,
+    "total": 182.5
+  },
+  "estimated_cost_per_rescue_action_inr": 1.0,
+  "limitations": [
+    "Costs are based on configurable assumptions.",
+    "Rescue actions are not confirmed final deliveries.",
+    "Human labor estimate includes no-reply handoffs only.",
+    "Additional production expenses must be measured separately."
+  ]
+}

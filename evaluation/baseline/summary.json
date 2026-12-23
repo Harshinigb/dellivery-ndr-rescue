@@ -1,0 +1,92 @@
+{
+  "mode": "offline_actual_eval_routes_with_mock_tms",
+  "anchor_date_ist": "2026-12-21",
+  "lost_write_response_injected": true,
+  "total": 300,
+  "outcome_passed": 300,
+  "outcome_accuracy_percent": 100.0,
+  "strict_passed": 248,
+  "strict_accuracy_percent": 82.67,
+  "by_language": {
+    "en": {
+      "total": 94,
+      "outcome_pass": 94,
+      "strict_pass": 81
+    },
+    "hi": {
+      "total": 69,
+      "outcome_pass": 69,
+      "strict_pass": 57
+    },
+    "hinglish": {
+      "total": 88,
+      "outcome_pass": 88,
+      "strict_pass": 72
+    },
+    "ta": {
+      "total": 49,
+      "outcome_pass": 49,
+      "strict_pass": 38
+    }
+  },
+  "by_expected_action": {
+    "address_update": {
+      "total": 55,
+      "outcome_pass": 55,
+      "strict_pass": 55
+    },
+    "close_politely": {
+      "total": 20,
+      "outcome_pass": 20,
+      "strict_pass": 0
+    },
+    "no_promise": {
+      "total": 17,
+      "outcome_pass": 17,
+      "strict_pass": 0
+    },
+    "no_reply": {
+      "total": 21,
+      "outcome_pass": 21,
+      "strict_pass": 21
+    },
+    "opt_out": {
+      "total": 15,
+      "outcome_pass": 15,
+      "strict_pass": 0
+    },
+    "prepaid": {
+      "total": 31,
+      "outcome_pass": 31,
+      "strict_pass": 31
+    },
+    "reattempt": {
+      "total": 97,
+      "outcome_pass": 97,
+      "strict_pass": 97
+    },
+    "redirect": {
+      "total": 18,
+      "outcome_pass": 18,
+      "strict_pass": 18
+    },
+    "rto": {
+      "total": 26,
+      "outcome_pass": 26,
+      "strict_pass": 26
+    }
+  },
+  "core_failures": {},
+  "behavior_failures": {
+    "missing_single_opt_out_acknowledgment": 15,
+    "missing_ops_contact_offer": 20,
+    "missing_explicit_delivery_or_return_option": 17
+  },
+  "mock_http_requests": 1158,
+  "live_tms_requests": 0,
+  "external_model_calls": 0,
+  "recorded_correct_rescue_actions": 183,
+  "allocated_cost_inr": null,
+  "cost_per_correct_rescue_action_inr": null,
+  "duration_seconds": 4.18
+}

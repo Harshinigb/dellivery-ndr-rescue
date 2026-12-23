@@ -1,0 +1,138 @@
+.voice-panel {
+  background: #ffffff;
+  border: 1px solid #dce7df;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+  text-align: left;
+}
+
+.demo-success .voice-panel {
+  margin-top: 18px;
+  margin-bottom: 12px;
+}
+
+.voice-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.voice-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+  background: #e4f2e9;
+  color: #196c52;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.voice-panel-header h3 {
+  color: #172c27;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.voice-panel-header p {
+  color: #6a7c72;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.voice-status {
+  align-self: flex-start;
+  border-radius: 20px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.voice-status.neutral {
+  background: #e8f0f6;
+  color: #416f8a;
+}
+
+.voice-status.success {
+  background: #e2f1e5;
+  color: #23664e;
+}
+
+.voice-status.warning {
+  background: #fbf0d9;
+  color: #967022;
+}
+
+.voice-muted,
+.voice-description {
+  font-size: 12px;
+  color: #62756b;
+  line-height: 1.6;
+}
+
+.voice-muted {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.voice-consent-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #dce7df;
+  border-radius: 9px;
+  background: #f8fbf9;
+}
+
+.voice-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12px;
+  color: #435c50;
+  line-height: 1.6;
+}
+
+.voice-consent input {
+  margin-top: 4px;
+  accent-color: #196c52;
+  flex-shrink: 0;
+}
+
+.voice-consent-box button {
+  width: 100%;
+  white-space: normal;
+}
+
+.voice-safety {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  border-radius: 8px;
+  background: #edf5ef;
+  color: #477460;
+  padding: 11px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.voice-safety svg {
+  flex-shrink: 0;
+}
+
+.voice-error {
+  background: #fff0eb;
+  border: 1px solid #efd7cc;
+  color: #944b38;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}

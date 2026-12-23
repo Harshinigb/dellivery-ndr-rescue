@@ -1,0 +1,55 @@
+# Git and editor files
+.git
+.github
+.vscode
+.idea
+
+# Private environment variables
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Python
+.venv
+venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+
+# Node.js
+node_modules
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+
+# Private databases and datasets
+data
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.sqlite3-*
+**/*.jsonl
+
+# Credentials and logs
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.log
+
+# Local development tools
+install_*.py
+**/*.zip
+**/*.bak
+**/*backup*/
+
+# Documentation images
+docs/screenshots
+
+# Keep only aggregate evaluation reports
+evaluation/results/*
+!evaluation/results/summary.json
+!evaluation/results/cost_analysis.json
