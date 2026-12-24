@@ -19,7 +19,7 @@ Built as a Forward Deployed Engineer (FDE) project.
 | Correct rescue actions | 183 |
 | Estimated cost per rescue action | INR 1.00 |
 | Supported customer languages | 4 |
-| Outbound voice call | Successfully tested |
+| Outbound voice call | Successfully tested locally |
 
 Evaluation accuracy is measured on the supplied offline
 dataset using a mocked TMS. These results do not guarantee
@@ -53,7 +53,7 @@ delivery outcomes and updating the TMS reliably.
 ### Automated delivery rescue
 
 - Schedule another delivery attempt.
-- Correct delivery addresses.
+- Correct delivery addresses and collect landmarks.
 - Validate pincodes and serviceability.
 - Request COD-to-prepaid conversion.
 - Confirm return-to-origin requests.
@@ -258,8 +258,11 @@ dellivery-ndr-rescue/
 │   └── screenshots/
 ├── .env.example
 ├── .gitignore
+├── .dockerignore
+├── Dockerfile
 ├── preflight.py
 ├── release_preflight.py
+├── ARCHITECTURE.md
 └── README.md
 ```
 
@@ -327,7 +330,10 @@ http://localhost:5173
 
 ### 5. Production frontend build
 
+From the project root:
+
 ```powershell
+cd frontend
 npm run build
 ```
 
@@ -363,7 +369,9 @@ Response structure:
 
 ### Send a customer message
 
-`POST /api/eval/conversations/{conversation_id}/messages`
+`POST /api/eval/conversations/{id}/messages`
+
+Replace `{id}` with the returned `conversation_id`.
 
 Request:
 
@@ -511,13 +519,15 @@ pilot.
 ## Documentation
 
 - [Discovery and scoping](docs/discovery.md)
-- [System architecture](docs/architecture.md)
+- [System architecture](ARCHITECTURE.md)
 - [Testing and evaluation](docs/testing.md)
 - [Deployment guide](docs/deployment.md)
 
 ## Deployment
 
-Local implementation and testing completed.
+The application is deployed on Render using a multi-stage
+Docker build that packages the compiled React frontend
+and FastAPI backend in a single web service.
 
 ## Live Demo
 
@@ -532,10 +542,77 @@ Local implementation and testing completed.
 - Both mandatory evaluation API endpoints tested successfully.
 - Sandbox delivery rescheduling and write-back verified.
 - Twilio voice follow-up successfully tested locally.
-- Hosted voice configuration verification pending.
+- Hosted voice configuration accepted.
+- Completed hosted outbound voice call remains unverified.
 
 The free Render instance uses ephemeral SQLite storage
-and may experience cold-start delays.
+and may experience cold-start delays. Restarts, redeployments
+and spin-downs may erase locally stored conversation and
+operation history. Background workers run while the service
+is active. Production deployment requires persistent storage
+and reliable always-on worker infrastructure.
+
+## AI Usage Log
+
+AI-assisted development tools were used during the
+design, implementation and testing of this project.
+
+| Tool | Usage |
+|---|---|
+| ChatGPT | Requirement analysis and architecture planning |
+| ChatGPT | Backend and frontend code generation and modification |
+| ChatGPT | Test generation, debugging and troubleshooting |
+| ChatGPT | Evaluation analysis, documentation and deployment guidance |
+| Groq LLM | Runtime intent interpretation for ambiguous customer messages |
+
+Applied AI-assisted implementation suggestions,
+configured the integrations, ran the tests, verified sandbox
+operations and tested the deployed application.
+
+Runtime LLM suggestions cannot directly authorize TMS
+write-back operations. Proposed actions are subject to
+deterministic business rules, brand permissions and
+customer confirmation requirements.
+
+
+## Reviewer and Test Access
+
+### Live Application
+
+https://dellivery-ndr-rescue-l3d7.onrender.com/
+
+### Automated Evaluation
+
+Both mandatory assessment endpoints are enabled on the
+hosted deployment. Evaluators can use their own TMS sandbox
+API key and AWB to initiate and test customer conversations
+using the request formats described above. An operations
+token is not required for these evaluation hooks.
+
+Interactive API documentation:
+
+https://dellivery-ndr-rescue-l3d7.onrender.com/docs
+
+### Operations Dashboard
+
+https://dellivery-ndr-rescue-l3d7.onrender.com/#/ops
+
+The operations dashboard requires an authorized operations
+token. Live reviewer access must be arranged through a
+secure private channel; no shared production or privileged
+token is published in this repository.
+
+For local testing, configure your own `OPS_TOKEN` and sandbox
+credentials using the provided `.env.example` and setup
+instructions. Open the operations dashboard and enter the
+configured token when prompted.
+
+### Hosting Notes
+
+The application is hosted on Render's free service tier.
+Initial requests may experience cold-start delays. The app
+can run without local servers or tunnels, but free hosting
+does not guarantee continuous uptime or durable data.
 
 ## Author
 
